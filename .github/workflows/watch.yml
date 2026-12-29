@@ -1,0 +1,14 @@
+name: free-offer-watch
+on:
+  schedule: [{cron: '0 1 * * *'}]
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 watch.py
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add report.md; git commit -m "daily watch" || true; git push || true
