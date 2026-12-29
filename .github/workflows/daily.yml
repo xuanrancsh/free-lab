@@ -1,0 +1,10 @@
+name: daily-hello
+on:
+  schedule:
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "free-lab 定时任务跑起来了 $(date -u)"
